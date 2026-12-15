@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security questionnaire evidence - /Users/demo/acme-saas</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; padding: 40px 22px; font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+         background: #f8fafc; color: #0f172a; }
+  .sheet { max-width: 900px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0;
+           border-radius: 14px; padding: 36px 40px; }
+  h1 { margin: 0 0 6px; font-size: 26px; }
+  h2 { margin: 34px 0 12px; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+  .sub { color: #64748b; font-size: 13px; }
+  .meta { margin: 18px 0 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+          gap: 10px; font-size: 13px; }
+  .meta div { background: #f1f5f9; border-radius: 8px; padding: 10px 12px; }
+  .cards { display: flex; gap: 12px; margin: 18px 0 6px; }
+  .card { flex: 1; border-radius: 10px; padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; }
+  .card b { display: block; font-size: 26px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  th { background: #f1f5f9; }
+  .detail { color: #475569; word-break: break-word; }
+  .mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  .qa { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .q { font-weight: 600; margin-bottom: 8px; }
+  .badge { color: #fff; border-radius: 999px; padding: 2px 8px; font-size: 11px; }
+  pre { margin: 0; white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace;
+        font-size: 12px; background: #f8fafc; border-radius: 8px; padding: 10px; color: #334155; }
+  .note { font-size: 12px; color: #64748b; margin-top: 8px; }
+  footer { margin-top: 30px; font-size: 11px; color: #94a3b8; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .sheet { border: 0; border-radius: 0; padding: 0; max-width: none; }
+    .qa, tr { break-inside: avoid; }
+    h2 { break-after: avoid; }
+  }
+</style></head>
+<body><div class="sheet">
+  <h1>Security Questionnaire Evidence</h1>
+  <div class="sub">Automated, dated evidence for vendor security reviews.</div>
+  <div class="meta">
+    <div><b>Project</b><br>/Users/demo/acme-saas</div>
+    <div><b>Live URL</b><br>https://app.acme-demo.dev/</div>
+    <div><b>Generated</b><br>2026-12-15 05:08:51</div>
+    <div><b>Tool</b><br>AuditProofBaran v1.0.0</div>
+  </div>
+  <div class="cards">
+    <div class="card"><b style="color:#16a34a">8</b>PASS</div>
+    <div class="card"><b style="color:#d97706">3</b>WARN</div>
+    <div class="card"><b style="color:#dc2626">2</b>FAIL</div>
+  </div>
+  <h2>Check results</h2>
+  <table><thead><tr><th>ID</th><th>Control</th><th>Status</th><th>Evidence</th></tr></thead>
+  <tbody><tr><td class='mono'>SEC-01</td><td>.env files kept out of version control</td><td style='color:#16a34a;font-weight:700'>PASS</td><td class='detail'>No .env file found in the working tree</td></tr>
+<tr><td class='mono'>SEC-02</td><td>No secrets in the working tree</td><td style='color:#16a34a;font-weight:700'>PASS</td><td class='detail'>412 text file(s) scanned</td></tr>
+<tr><td class='mono'>SEC-03</td><td>Git history scanned for secrets</td><td style='color:#dc2626;font-weight:700'>FAIL</td><td class='detail'>1 finding(s) in 87 commit(s): Stripe live key sk_l…cd src/billing.ts (commit 4f21a9c)</td></tr>
+<tr><td class='mono'>AI-01</td><td>AI agent / MCP configuration reviewed</td><td style='color:#16a34a;font-weight:700'>PASS</td><td class='detail'>2 config file(s): AGENTS.md, mcp.json</td></tr>
+<tr><td class='mono'>HOOK-01</td><td>Pre-commit secret protection</td><td style='color:#16a34a;font-weight:700'>PASS</td><td class='detail'>Found: .pre-commit-config.yaml</td></tr>
+<tr><td class='mono'>NET-01</td><td>HTTPS enforced</td><td style='color:#16a34a;font-weight:700'>PASS</td><td class='detail'>Final URL: https://app.acme-demo.dev/</td></tr>
+<tr><td class='mono'>NET-02</td><td>HSTS (Strict-Transport-Security)</td><td style='color:#16a34a;font-weight:700'>PASS</td><td class='detail'>max-age=31536000; includeSubDomains</td></tr>
+<tr><td class='mono'>NET-03</td><td>Content-Security-Policy</td><td style='color:#d97706;font-weight:700'>WARN</td><td class='detail'>default-src &#x27;self&#x27; - no frame-ancestors</td></tr>
+<tr><td class='mono'>NET-04</td><td>Anti-clickjacking (X-Frame-Options / frame-ancestors)</td><td style='color:#dc2626;font-weight:700'>FAIL</td><td class='detail'>Both missing</td></tr>
+<tr><td class='mono'>NET-05</td><td>X-Content-Type-Options</td><td style='color:#16a34a;font-weight:700'>PASS</td><td class='detail'>nosniff</td></tr>
+<tr><td class='mono'>NET-06</td><td>Referrer-Policy</td><td style='color:#16a34a;font-weight:700'>PASS</td><td class='detail'>strict-origin-when-cross-origin</td></tr>
+<tr><td class='mono'>NET-07</td><td>Permissions-Policy</td><td style='color:#d97706;font-weight:700'>WARN</td><td class='detail'>Header missing</td></tr>
+<tr><td class='mono'>NET-08</td><td>Server banner does not leak versions</td><td style='color:#d97706;font-weight:700'>WARN</td><td class='detail'>nginx/1.24.0</td></tr></tbody></table>
+  <h2>Suggested answers for the Vendor Security Questionnaire</h2>
+  <div class="note">Drafts generated from the measured results. Review and edit before
+  submitting - an automated scan is evidence, not a legal certification.</div>
+  <div class='qa'><div class='q'>Do you keep secrets out of the application directory? <span class='mono badge' style='background:#16a34a'>PASS</span></div><pre>Yes - verified by automated evidence on 2026-12-15. No .env file found in the working tree</pre></div>
+<div class='qa'><div class='q'>Do you scan source code before release for hard-coded secrets? <span class='mono badge' style='background:#16a34a'>PASS</span></div><pre>Yes - verified by automated evidence on 2026-12-15. 412 text file(s) scanned</pre></div>
+<div class='qa'><div class='q'>Do you scan your Git history for previously committed secrets? <span class='mono badge' style='background:#dc2626'>FAIL</span></div><pre>Not yet - identified in the latest assessment and tracked for remediation. 1 finding(s) in 87 commit(s): Stripe live key sk_l…cd src/billing.ts (commit 4f21a9c)</pre></div>
+<div class='qa'><div class='q'>Do you review AI agent and MCP tool configurations before use? <span class='mono badge' style='background:#16a34a'>PASS</span></div><pre>Yes - verified by automated evidence on 2026-12-15. 2 config file(s): AGENTS.md, mcp.json</pre></div>
+<div class='qa'><div class='q'>Are automated secret checks enforced before every commit? <span class='mono badge' style='background:#16a34a'>PASS</span></div><pre>Yes - verified by automated evidence on 2026-12-15. Found: .pre-commit-config.yaml</pre></div>
+<div class='qa'><div class='q'>Is all customer traffic encrypted with HTTPS? <span class='mono badge' style='background:#16a34a'>PASS</span></div><pre>Yes - verified by automated evidence on 2026-12-15. Final URL: https://app.acme-demo.dev/</pre></div>
+<div class='qa'><div class='q'>Is HSTS enabled on your public endpoints? <span class='mono badge' style='background:#16a34a'>PASS</span></div><pre>Yes - verified by automated evidence on 2026-12-15. max-age=31536000; includeSubDomains</pre></div>
+<div class='qa'><div class='q'>Do you enforce a Content-Security-Policy? <span class='mono badge' style='background:#d97706'>WARN</span></div><pre>Partially - the control exists but needs attention: default-src &#x27;self&#x27; - no frame-ancestors</pre></div>
+<div class='qa'><div class='q'>Are anti-clickjacking protections enabled? <span class='mono badge' style='background:#dc2626'>FAIL</span></div><pre>Not yet - identified in the latest assessment and tracked for remediation. Both missing</pre></div>
+<div class='qa'><div class='q'>Do you send X-Content-Type-Options: nosniff? <span class='mono badge' style='background:#16a34a'>PASS</span></div><pre>Yes - verified by automated evidence on 2026-12-15. nosniff</pre></div>
+<div class='qa'><div class='q'>Do you control the Referer header? <span class='mono badge' style='background:#16a34a'>PASS</span></div><pre>Yes - verified by automated evidence on 2026-12-15. strict-origin-when-cross-origin</pre></div>
+<div class='qa'><div class='q'>Do you restrict browser features with Permissions-Policy? <span class='mono badge' style='background:#d97706'>WARN</span></div><pre>Partially - the control exists but needs attention: Header missing</pre></div>
+<div class='qa'><div class='q'>Do you avoid leaking server versions? <span class='mono badge' style='background:#d97706'>WARN</span></div><pre>Partially - the control exists but needs attention: nginx/1.24.0</pre></div>
+  <footer>Generated by AuditProofBaran v1.0.0 · 2026-12-15 05:08:51 · no secret values are
+  included in this report (masked only) · MIT © 2026 Baran Avisat</footer>
+</div></body></html>
